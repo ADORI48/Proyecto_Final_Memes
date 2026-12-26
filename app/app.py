@@ -314,7 +314,7 @@ def render_methodology_tab():
             - **OCR:** `EasyOCR` (`en`, `es`) con manejo seguro de imágenes sin texto detectado.
             - **Texto (NLP):** `distilbert-base-uncased` congelado (*mean pooling*) → **768 dims** (vector cero si OCR vacío).
             - **Fusión sin fuga:** `StandardScaler` independiente por modalidad ajustado **solo en `train`** + normalización L2 → concatenación **2816-d**.
-            - **Clasificador:** MLP `2816 → 512 → 128 → 3 (Softmax)` con `BatchNorm`, `Dropout`, `L2`, `class_weight="balanced"` y `EarlyStopping`.
+            - **Clasificador:** MLP compacto regularizado `2816 → 128 → 32 → 3 (Softmax)` con `BatchNorm`, `Dropout(0.5/0.4)`, `L2(1e-2)`, `class_weight="balanced"` y `EarlyStopping`.
             """
         )
 

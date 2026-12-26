@@ -79,10 +79,10 @@ class MultimodalPreprocessor:
 def build_fusion_mlp(
     input_dim: int = FUSION_DIM,
     num_classes: int = NUM_CLASSES,
-    hidden_units: Tuple[int, int] = (512, 128),
-    dropout_rates: Tuple[float, float] = (0.4, 0.3),
-    l2_reg: float = 1e-4,
-    learning_rate: float = 1e-3,
+    hidden_units: Tuple[int, int] = (128, 32),
+    dropout_rates: Tuple[float, float] = (0.5, 0.4),
+    l2_reg: float = 1e-2,
+    learning_rate: float = 3e-4,
 ):
     """Construye el MLP de clasificación con BatchNormalization, Dropout y L2."""
     import tensorflow as tf
@@ -126,12 +126,13 @@ def train_fusion_mlp(
     y_train: np.ndarray,
     x_val: np.ndarray,
     y_val: np.ndarray,
-    epochs: int = 50,
-    batch_size: int = 32,
-    learning_rate: float = 1e-3,
-    l2_reg: float = 1e-4,
-    dropout_rates: Tuple[float, float] = (0.4, 0.3),
-    patience: int = 8,
+    epochs: int = 60,
+    batch_size: int = 64,
+    hidden_units: Tuple[int, int] = (128, 32),
+    learning_rate: float = 3e-4,
+    l2_reg: float = 1e-2,
+    dropout_rates: Tuple[float, float] = (0.5, 0.4),
+    patience: int = 10,
     use_class_weight: bool = True,
     seed: int = RANDOM_SEED,
     verbose: int = 1,
@@ -144,6 +145,7 @@ def train_fusion_mlp(
     model = build_fusion_mlp(
         input_dim=x_train.shape[1],
         num_classes=NUM_CLASSES,
+        hidden_units=hidden_units,
         dropout_rates=dropout_rates,
         l2_reg=l2_reg,
         learning_rate=learning_rate,
@@ -188,8 +190,8 @@ def run_unimodal_ablations(
     x_vision_val: np.ndarray,
     x_text_val: np.ndarray,
     y_val: np.ndarray,
-    epochs: int = 40,
-    batch_size: int = 32,
+    epochs: int = 45,
+    batch_size: int = 64,
     seed: int = RANDOM_SEED,
 ) -> Dict[str, Dict[str, float]]:
     """Compara en validación: Solo Visión (2048-d), Solo Texto (768-d) y Multimodal (2816-d)."""

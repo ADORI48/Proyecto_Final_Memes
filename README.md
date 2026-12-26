@@ -17,7 +17,7 @@ flowchart LR
     OCR --> BERT["DistilBERT congelado (768-d)"]
     CNN --> CAT["Escalado sin fuga + Concatenación (2816-d)"]
     BERT --> CAT
-    CAT --> MLP["MLP de Fusión (512 → 128 → 3)"]
+    CAT --> MLP["MLP Compacto de Fusión (128 → 32 → 3)"]
     M --> VLM["Gemini 3.5 Flash-Lite VLM (Zero-Shot API)"]
     MLP --> EVAL["Evaluación Comparativa (F1-Macro, ROC-AUC, Matrices)"]
     VLM --> EVAL

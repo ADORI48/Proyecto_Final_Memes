@@ -13,7 +13,8 @@ from sklearn.model_selection import train_test_split
 from .config import CLASS_TO_IDX, RANDOM_SEED
 
 # Conjuntos normalizados en minúsculas para mapear Memotion 7k a 3 clases excluyentes
-_OFFENSIVE_VALUES = {"slight", "very_offensive", "hateful_offensive"}
+# Se excluye `slight` de `Ofensivo` porque en Memotion 7k suele incluir memes irónicos/ambiguos.
+_OFFENSIVE_VALUES = {"very_offensive", "hateful_offensive"}
 _SARCASM_VALUES = {"general", "twisted_meaning", "very_twisted"}
 _POSITIVE_VALUES = {"positive", "very_positive"}
 
@@ -28,11 +29,11 @@ def _normalize_str(value: object) -> str:
 def map_memotion_label(row: pd.Series) -> Optional[str]:
     """Mapea una fila de Memotion 7k a una de las 3 clases excluyentes del proyecto.
 
-    Regla determinista de prioridad (documentada para auditoría):
-    1. Si `offensive` ∈ {slight, very_offensive, hateful_offensive} -> "Ofensivo"
+    Regla determinista de prioridad (sin ruido de `slight` en Ofensivo):
+    1. Si `offensive` ∈ {very_offensive, hateful_offensive} -> "Ofensivo"
     2. Si `sarcasm` ∈ {general, twisted_meaning, very_twisted} -> "Sarcastico"
-    3. Si `overall_sentiment` ∈ {positive, very_positive} -> "Positivo"
-    4. En otro caso (neutral/negativo no ofensivo ni sarcástico) -> None (se excluye).
+    3. Si `offensive == "not_offensive"` y `overall_sentiment` ∈ {positive, very_positive} -> "Positivo"
+    4. En otro caso (ambiguos/neutrales/negativos no ofensivos ni sarcásticos) -> None (se excluye).
     """
     offensive = _normalize_str(row.get("offensive"))
     sarcasm = _normalize_str(row.get("sarcasm"))
@@ -42,7 +43,7 @@ def map_memotion_label(row: pd.Series) -> Optional[str]:
         return "Ofensivo"
     if sarcasm in _SARCASM_VALUES:
         return "Sarcastico"
-    if sentiment in _POSITIVE_VALUES:
+    if offensive == "not_offensive" and sentiment in _POSITIVE_VALUES:
         return "Positivo"
     return None
 
