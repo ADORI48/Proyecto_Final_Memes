@@ -1,4 +1,4 @@
-"""Clasificación zero-shot con Gemma 3 VLM a través de la API de Google AI Studio."""
+"""Clasificación zero-shot con Gemma 4 VLM a través de la API de Google AI Studio."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ _CANONICAL_MAP = {
 
 
 def parse_vlm_response(raw_text: str) -> Dict[str, object]:
-    """Parsea la respuesta de Gemma 3 priorizando JSON y usando regex como respaldo.
+    """Parsea la respuesta de Gemma 4 priorizando JSON y usando regex como respaldo.
 
     Returns:
         Diccionario con `label` (str|None), `confidence` (float|None) y `valid_format` (bool).
@@ -78,7 +78,7 @@ def parse_vlm_response(raw_text: str) -> Dict[str, object]:
 
 
 class GemmaZeroShotClassifier:
-    """Ejecuta inferencia multimodal zero-shot con Gemma 3 vía `google-genai`."""
+    """Ejecuta inferencia multimodal zero-shot con Gemma 4 vía `google-genai`."""
 
     def __init__(
         self,
@@ -141,6 +141,8 @@ class GemmaZeroShotClassifier:
             except Exception as exc:
                 last_error = f"{type(exc).__name__}: {exc}"
                 err_lower = last_error.lower()
+                if ("404" in err_lower) or ("not_found" in err_lower):
+                    break
                 is_rate_limit = ("429" in err_lower) or ("quota" in err_lower) or ("resource_exhausted" in err_lower)
                 if is_rate_limit and attempt < max_retries - 1:
                     time.sleep(base_backoff_s * (2 ** attempt))

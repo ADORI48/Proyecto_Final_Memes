@@ -27,11 +27,12 @@ FUSION_DIM = VISION_DIM + TEXT_DIM  # 2816 dimensiones concatenadas
 # Modelos preentrenados por defecto
 DEFAULT_TEXT_MODEL = "distilbert-base-uncased"
 DEFAULT_OCR_LANGUAGES = ["en", "es"]
-DEFAULT_VLM_MODEL = "gemma-3-12b-it"
+DEFAULT_VLM_MODEL = "gemini-3.5-flash-lite"
 AVAILABLE_VLM_MODELS = [
-    "gemma-3-12b-it",
-    "gemma-3-4b-it",
-    "gemma-3-27b-it",
+    "gemini-3.5-flash-lite",
+    "gemini-flash-lite-latest",
+    "gemma-4-26b-a4b-it",
+    "gemma-4-31b-it",
 ]
 
 # Nombres estándar de artefactos exportados desde Colab

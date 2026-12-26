@@ -135,7 +135,7 @@ def render_sidebar():
     default_model = _get_default_vlm_model()
     default_idx = AVAILABLE_VLM_MODELS.index(default_model) if default_model in AVAILABLE_VLM_MODELS else 0
     selected_model = st.sidebar.selectbox(
-        "Variante de Gemma 3",
+        "Variante de VLM (Gemini / Gemma 4)",
         options=AVAILABLE_VLM_MODELS,
         index=default_idx,
     )
@@ -148,17 +148,17 @@ def render_sidebar():
     st.sidebar.write(f"MLP entrenado (`.keras`): {'✅ Listo' if mlp_ready else '⏳ Pendiente (exportar de Colab)'}")
     st.sidebar.write(f"Preprocesador (`.joblib`): {'✅ Listo' if PREPROCESSOR_PATH.is_file() else '⏳ Pendiente'}")
     st.sidebar.write(f"Métricas del duelo (`.json`): {'✅ Listo' if metrics_ready else '⏳ Pendiente'}")
-    st.sidebar.write(f"API Key de Gemma 3: {'✅ Configurada' if active_api_key else '⚠️ No configurada'}")
+    st.sidebar.write(f"API Key VLM (Google AI Studio): {'✅ Configurada' if active_api_key else '⚠️ No configurada'}")
 
     return active_api_key, selected_model, mlp_ready, metrics_ready
 
 
 def render_live_duel_tab(api_key: str, vlm_model: str, mlp_ready: bool):
-    st.header("Duelo en Vivo: MLP Multimodal vs. Gemma 3 Zero-Shot")
+    st.header("Duelo en Vivo: MLP Multimodal vs. Gemini 3.5 Flash-Lite (VLM Zero-Shot)")
     st.write(
         "Sube un meme para comparar en tiempo real las dos arquitecturas: la red neuronal "
         "modular clásica (`EasyOCR + ResNet50 + DistilBERT + MLP`) frente al modelo fundacional "
-        "multimodal `Gemma 3` operando sin entrenamiento previo."
+        "multimodal `Gemini 3.5 Flash-Lite` (o `Gemma 4`) operando sin entrenamiento previo."
     )
 
     uploaded = st.file_uploader(
@@ -187,7 +187,7 @@ def render_live_duel_tab(api_key: str, vlm_model: str, mlp_ready: bool):
         if not api_key:
             st.warning(
                 "Configura `GEMINI_API_KEY` en `.env`, en `.streamlit/secrets.toml` o en la barra lateral "
-                "para activar la predicción de Gemma 3."
+                "para activar la predicción del VLM."
             )
 
         run_btn = st.button("Ejecutar Duelo", type="primary", disabled=not (run_mlp or run_vlm))
@@ -243,7 +243,7 @@ def render_live_duel_tab(api_key: str, vlm_model: str, mlp_ready: bool):
             else:
                 conf_txt = f"{res_vlm['confidence']*100:.1f}%" if res_vlm["confidence"] is not None else "N/A"
                 st.metric(
-                    label="Predicción Gemma 3",
+                    label="Predicción VLM",
                     value=res_vlm["label"] or "Inválida",
                     delta=f"Confianza reportada: {conf_txt}",
                 )
@@ -252,7 +252,7 @@ def render_live_duel_tab(api_key: str, vlm_model: str, mlp_ready: bool):
                 with st.expander("Respuesta cruda del modelo"):
                     st.code(res_vlm["raw_response"], language="json")
         else:
-            st.info("Gemma 3 omitido (sin API Key o desactivado).")
+            st.info("VLM omitido (sin API Key o desactivado).")
 
 
 def render_results_tab(metrics_ready: bool):
@@ -275,11 +275,11 @@ def render_results_tab(metrics_ready: bool):
 
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("F1-Macro (MLP)", f"{mlp_m.get('f1_macro', 0):.4f}")
-    c2.metric("F1-Macro (Gemma 3)", f"{vlm_m.get('f1_macro', 0):.4f}")
+    c2.metric("F1-Macro (VLM)", f"{vlm_m.get('f1_macro', 0):.4f}")
     mlp_auc = mlp_m.get("roc_auc_ovr_macro")
     vlm_auc = vlm_m.get("roc_auc_ovr_macro")
     c3.metric("ROC-AUC OvR (MLP)", f"{mlp_auc:.4f}" if mlp_auc is not None else "N/A")
-    c4.metric("ROC-AUC OvR (Gemma 3)", f"{vlm_auc:.4f}" if vlm_auc is not None else "N/A")
+    c4.metric("ROC-AUC OvR (VLM)", f"{vlm_auc:.4f}" if vlm_auc is not None else "N/A")
 
     if COMPARISON_CSV_PATH.is_file():
         st.subheader("Tabla Comparativa Global")
@@ -291,7 +291,7 @@ def render_results_tab(metrics_ready: bool):
 
     st.subheader("Gráficas de Evaluación")
     figure_specs = [
-        ("confusion_matrices.png", "Matrices de Confusión Comparativas (MLP vs. Gemma 3)"),
+        ("confusion_matrices.png", "Matrices de Confusión Comparativas (MLP vs. VLM Zero-Shot)"),
         ("training_curves.png", "Curvas de Entrenamiento y Validación (MLP)"),
         ("class_distribution.png", "Distribución de Clases por Partición"),
         ("ablation_comparison.png", "Estudio de Ablación: Visión vs. Texto vs. Multimodal"),
@@ -319,7 +319,7 @@ def render_methodology_tab():
         )
 
     with col2:
-        st.subheader("Modelo Fundacional Multimodal (Gemma 3 Zero-Shot)")
+        st.subheader("Modelo Fundacional Multimodal (Gemini 3.5 Flash-Lite Zero-Shot)")
         st.markdown(
             """
             - **Enfoque:** Inferencia *zero-shot* directa sobre la imagen original del meme sin reentrenamiento ni *few-shot*.
@@ -332,10 +332,10 @@ def render_methodology_tab():
     st.subheader("Compromiso Práctico: MLP Fusionado vs. VLM Zero-Shot")
     tradeoff_df = pd.DataFrame(
         [
-            {"Dimensión": "Entrenamiento requerido", "MLP Modular": "Sí (solo capa MLP)", "Gemma 3 Zero-Shot": "No (prompting directo)"},
-            {"Dimensión": "Costo y privacidad en producción", "MLP Modular": "Bajo; ejecución local/offline", "Gemma 3 Zero-Shot": "Mayor; depende de API o GPU grande"},
-            {"Dimensión": "Comprensión de sarcasmo / contexto", "MLP Modular": "Limitada por OCR + fusión tardía", "Gemma 3 Zero-Shot": "Alta; razona texto + imagen conjuntamente"},
-            {"Dimensión": "Salida estructurada determinista", "MLP Modular": "Garantizada (Softmax 3 clases)", "Gemma 3 Zero-Shot": "Probabilística (requiere parser)"},
+            {"Dimensión": "Entrenamiento requerido", "MLP Modular": "Sí (solo capa MLP)", "Gemini 3.5 Flash-Lite Zero-Shot": "No (prompting directo)"},
+            {"Dimensión": "Costo y privacidad en producción", "MLP Modular": "Bajo; ejecución local/offline", "Gemini 3.5 Flash-Lite Zero-Shot": "Mayor; depende de API o GPU grande"},
+            {"Dimensión": "Comprensión de sarcasmo / contexto", "MLP Modular": "Limitada por OCR + fusión tardía", "Gemini 3.5 Flash-Lite Zero-Shot": "Alta; razona texto + imagen conjuntamente"},
+            {"Dimensión": "Salida estructurada determinista", "MLP Modular": "Garantizada (Softmax 3 clases)", "Gemini 3.5 Flash-Lite Zero-Shot": "Probabilística (requiere parser)"},
         ]
     )
     st.dataframe(tradeoff_df, use_container_width=True, hide_index=True)

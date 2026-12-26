@@ -4,7 +4,7 @@ Sistema de Inteligencia Artificial multimodal desarrollado para la materia **Int
 
 El proyecto implementa **«El Duelo de Arquitecturas»**, comparando de forma rigurosa y sin fuga de datos:
 1. **Arquitectura Modular Clásica (CV + NLP + MLP):** OCR (`EasyOCR`) + extractor visual congelado (`ResNet50`, 2048-d) + extractor semántico congelado (`DistilBERT`, 768-d) → fusión por concatenación (`2816-d`) → red neuronal multicapa (`MLP`) con regularización (`BatchNorm`, `Dropout`, `L2`, `EarlyStopping`).
-2. **Modelo Fundacional Multimodal (VLM Zero-Shot):** **`Gemma 3`** (`gemma-3-12b-it` vía API de Google AI Studio) operando sin entrenamiento previo mediante *prompting* restrictivo y salida estructurada JSON.
+2. **Modelo Fundacional Multimodal (VLM Zero-Shot):** **`Gemini 3.5 Flash-Lite`** (`gemini-3.5-flash-lite` vía API de Google AI Studio; con soporte opcional para `Gemma 4`) operando sin entrenamiento previo mediante *prompting* restrictivo y salida estructurada JSON.
 
 ---
 
@@ -18,7 +18,7 @@ flowchart LR
     CNN --> CAT["Escalado sin fuga + Concatenación (2816-d)"]
     BERT --> CAT
     CAT --> MLP["MLP de Fusión (512 → 128 → 3)"]
-    M --> VLM["Gemma 3 VLM (Zero-Shot API)"]
+    M --> VLM["Gemini 3.5 Flash-Lite VLM (Zero-Shot API)"]
     MLP --> EVAL["Evaluación Comparativa (F1-Macro, ROC-AUC, Matrices)"]
     VLM --> EVAL
 ```
@@ -42,7 +42,7 @@ Proyecto_Final_Memes/
 │   ├── vision.py                     # Extractor visual ResNet50 congelado (2048-d)
 │   ├── nlp.py                        # Extractor textual DistilBERT congelado (768-d)
 │   ├── fusion_mlp.py                 # Preprocesador sin fuga, MLP y ablaciones unimodales
-│   ├── vlm_zero_shot.py              # Inferencia zero-shot Gemma 3 con backoff y checkpointing
+│   ├── vlm_zero_shot.py              # Inferencia zero-shot VLM (Gemini 3.5 Flash-Lite / Gemma 4) con backoff y checkpointing
 │   └── evaluate.py                   # Métricas (F1-Macro, AUC OvR) y gráficas comparativas
 ├── notebooks/
 │   └── 01_pipeline_completo_colab.ipynb  # Flujo completo reproducible en Google Colab
@@ -72,7 +72,7 @@ Proyecto_Final_Memes/
 1. Sube este repositorio a GitHub.
 2. Abre [`notebooks/01_pipeline_completo_colab.ipynb`](notebooks/01_pipeline_completo_colab.ipynb) en Google Colab con entorno **GPU (T4)**.
 3. Configura `GEMINI_API_KEY` en los *Secrets* de Colab (icono de llave) o mediante `getpass`.
-4. Ejecuta el notebook completo para descargar **Memotion 7k**, extraer embeddings cacheados (`.npz`), entrenar el MLP sin fuga de datos, correr el duelo zero-shot con **Gemma 3** y exportar la carpeta `artifacts/`.
+4. Ejecuta el notebook completo para descargar **Memotion 7k**, extraer embeddings cacheados (`.npz`), entrenar el MLP sin fuga de datos, correr el duelo zero-shot con **Gemini 3.5 Flash-Lite** y exportar la carpeta `artifacts/`.
 5. Copia la carpeta `artifacts/` descargada de Colab dentro de este repositorio y haz `git push`.
 
 ### 2. Ejecutar la App Web Cliente (Local)
@@ -93,7 +93,7 @@ streamlit run app/app.py
 3. En **Advanced settings → Secrets**, agrega:
    ```toml
    GEMINI_API_KEY = "tu_clave_de_google_ai_studio"
-   VLM_MODEL = "gemma-3-12b-it"
+   VLM_MODEL = "gemini-3.5-flash-lite"
    ```
 4. Haz clic en **Deploy** y obtendrás la URL pública para entregar.
 

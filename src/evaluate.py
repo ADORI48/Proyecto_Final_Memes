@@ -116,7 +116,7 @@ def plot_comparative_confusion_matrices(
     save_path: str | Path,
     labels: Sequence[str] = CLASSES,
     mlp_title: str = "MLP Multimodal (2816-d)",
-    vlm_title: str = "Gemma 3 VLM (Zero-Shot)",
+    vlm_title: str = "Gemini 3.5 Flash-Lite VLM (Zero-Shot)",
 ) -> Path:
     """Genera matrices de confusión lado a lado (conteo + porcentaje por fila)."""
     save_path = Path(save_path)
@@ -209,7 +209,7 @@ def save_comparison_table(
             "Muestras Test": mlp_metrics.get("n_samples"),
         },
         {
-            "Modelo": "Gemma 3 VLM (Zero-Shot)",
+            "Modelo": "Gemini 3.5 Flash-Lite VLM (Zero-Shot)",
             "Accuracy": vlm_metrics.get("accuracy"),
             "Balanced Accuracy": vlm_metrics.get("balanced_accuracy"),
             "F1-Macro": vlm_metrics.get("f1_macro"),
