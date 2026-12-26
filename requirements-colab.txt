@@ -1,0 +1,16 @@
+# Dependencias completas para ejecutar el pipeline en Google Colab (GPU T4)
+easyocr>=1.7.1
+transformers>=4.44.0
+torch>=2.2.0
+tensorflow>=2.16.0
+scikit-learn>=1.4.0
+pandas>=2.1.0
+numpy>=1.26.0,<2.1.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+pillow>=10.0.0
+google-genai>=1.0.0
+kagglehub>=0.3.0
+datasets>=3.0.0
+joblib>=1.3.0
+tqdm>=4.66.0

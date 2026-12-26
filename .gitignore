@@ -1,0 +1,43 @@
+# Datos crudos e imágenes del dataset (no subir archivos pesados a Git)
+data/
+data/**/*.jpg
+data/**/*.jpeg
+data/**/*.png
+data/**/*.webp
+*.zip
+*.tar.gz
+
+# Cachés de embeddings / arreglos temporales
+*.npz
+*.npy
+
+# Secretos y variables de entorno (¡NUNCA subir API keys!)
+.env
+.streamlit/secrets.toml
+
+# Entornos virtuales y cachés de Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+
+# Jupyter / Colab
+.ipynb_checkpoints/
+
+# Archivos del sistema operativo / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Mantener los artefactos finales entrenados y gráficas para la app y el informe
+!artifacts/
+!artifacts/**
+!reports/
+!reports/**

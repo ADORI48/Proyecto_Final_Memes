@@ -1,0 +1,23 @@
+# =============================================================================
+# Dependencias ligeras para la App Web (Streamlit Community Cloud / Local)
+# =============================================================================
+streamlit>=1.38.0
+google-genai>=1.0.0
+pillow>=10.0.0
+numpy>=1.26.0,<2.1.0
+pandas>=2.1.0
+scikit-learn>=1.4.0
+joblib>=1.3.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+python-dotenv>=1.0.0
+
+# =============================================================================
+# Dependencias para inferencia EN VIVO del MLP Multimodal (OCR + CNN + BERT)
+# Nota: Si en Streamlit Cloud prefieres un despliegue ultraligero (solo
+# dashboard + Gemma 3 en vivo), puedes comentar este bloque.
+# =============================================================================
+easyocr>=1.7.1
+tensorflow-cpu>=2.16.0
+transformers>=4.44.0
+torch>=2.2.0
