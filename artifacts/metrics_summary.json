@@ -1,118 +1,118 @@
 {
   "mlp": {
-    "n_samples": 195,
-    "accuracy": 0.4307692307692308,
-    "balanced_accuracy": 0.3373538011695907,
-    "f1_macro": 0.32832272413528646,
-    "f1_weighted": 0.46257204717209327,
+    "n_samples": 93,
+    "accuracy": 0.45161290322580644,
+    "balanced_accuracy": 0.31776094276094274,
+    "f1_macro": 0.31744595274007037,
+    "f1_weighted": 0.4645420782043174,
     "per_class": {
       "Ofensivo": {
-        "precision": 0.6881720430107527,
-        "recall": 0.5,
-        "f1-score": 0.579185520361991,
-        "support": 128.0
+        "precision": 0.2,
+        "recall": 0.2727272727272727,
+        "f1-score": 0.23076923076923078,
+        "support": 22.0
       },
       "Sarcastico": {
-        "precision": 0.24285714285714285,
-        "recall": 0.3541666666666667,
-        "f1-score": 0.288135593220339,
-        "support": 48.0
+        "precision": 0.625,
+        "recall": 0.5555555555555556,
+        "f1-score": 0.5882352941176471,
+        "support": 63.0
       },
       "Positivo": {
-        "precision": 0.09375,
-        "recall": 0.15789473684210525,
-        "f1-score": 0.11764705882352941,
-        "support": 19.0
+        "precision": 0.14285714285714285,
+        "recall": 0.125,
+        "f1-score": 0.13333333333333333,
+        "support": 8.0
       },
-      "accuracy": 0.4307692307692308,
+      "accuracy": 0.45161290322580644,
       "macro avg": {
-        "precision": 0.3415930619559652,
-        "recall": 0.3373538011695907,
-        "f1-score": 0.32832272413528646,
-        "support": 195.0
+        "precision": 0.3226190476190476,
+        "recall": 0.31776094276094274,
+        "f1-score": 0.31744595274007037,
+        "support": 93.0
       },
       "weighted avg": {
-        "precision": 0.5206380223718934,
-        "recall": 0.4307692307692308,
-        "f1-score": 0.46257204717209327,
-        "support": 195.0
+        "precision": 0.4829877112135177,
+        "recall": 0.45161290322580644,
+        "f1-score": 0.4645420782043174,
+        "support": 93.0
       }
     },
-    "roc_auc_ovr_macro": 0.5275970892703373,
+    "roc_auc_ovr_macro": 0.4426885004487877,
     "auc_mode": "probabilities"
   },
   "vlm": {
-    "n_samples": 195,
-    "accuracy": 0.2564102564102564,
-    "balanced_accuracy": 0.3356176900584795,
-    "f1_macro": 0.2105064247921391,
-    "f1_weighted": 0.19753474039188326,
+    "n_samples": 93,
+    "accuracy": 0.6021505376344086,
+    "balanced_accuracy": 0.41528379028379026,
+    "f1_macro": 0.36755616900544436,
+    "f1_weighted": 0.5612012734032369,
     "per_class": {
       "Ofensivo": {
-        "precision": 0.8333333333333334,
-        "recall": 0.078125,
-        "f1-score": 0.14285714285714285,
-        "support": 128.0
+        "precision": 0.16666666666666666,
+        "recall": 0.045454545454545456,
+        "f1-score": 0.07142857142857142,
+        "support": 22.0
       },
       "Sarcastico": {
-        "precision": 0.25,
-        "recall": 0.7708333333333334,
-        "f1-score": 0.37755102040816324,
-        "support": 48.0
+        "precision": 0.7222222222222222,
+        "recall": 0.8253968253968254,
+        "f1-score": 0.7703703703703704,
+        "support": 63.0
       },
       "Positivo": {
-        "precision": 0.08571428571428572,
-        "recall": 0.15789473684210525,
-        "f1-score": 0.1111111111111111,
-        "support": 19.0
+        "precision": 0.2,
+        "recall": 0.375,
+        "f1-score": 0.2608695652173913,
+        "support": 8.0
       },
-      "accuracy": 0.2564102564102564,
+      "accuracy": 0.6021505376344086,
       "macro avg": {
-        "precision": 0.3896825396825397,
-        "recall": 0.3356176900584795,
-        "f1-score": 0.2105064247921391,
-        "support": 195.0
+        "precision": 0.36296296296296293,
+        "recall": 0.41528379028379026,
+        "f1-score": 0.36755616900544436,
+        "support": 93.0
       },
       "weighted avg": {
-        "precision": 0.616898656898657,
-        "recall": 0.2564102564102564,
-        "f1-score": 0.19753474039188326,
-        "support": 195.0
+        "precision": 0.5458781362007168,
+        "recall": 0.6021505376344086,
+        "f1-score": 0.5612012734032369,
+        "support": 93.0
       }
     },
-    "roc_auc_ovr_macro": 0.5066803502120457,
+    "roc_auc_ovr_macro": 0.5612642830642002,
     "auc_mode": "hard_predictions"
   },
   "metadata": {
     "vlm_model": "gemini-3.5-flash-lite",
     "audit_report": {
-      "total_input": 6411,
+      "total_input": 6186,
       "missing_file": 0,
       "corrupt_image": 1,
-      "duplicate_md5": 25,
-      "valid_kept": 6385
+      "duplicate_md5": 24,
+      "valid_kept": 6161
     },
-    "total_test_evaluated": 201,
-    "valid_vlm_predictions": 195,
-    "vlm_invalid_excluded": 6,
-    "vlm_json_compliance_pct": 97.01,
-    "vlm_avg_latency_s": 1.475,
-    "mlp_batch_inference_ms_per_meme": 0.493,
+    "total_test_evaluated": 199,
+    "valid_vlm_predictions": 93,
+    "vlm_invalid_excluded": 106,
+    "vlm_json_compliance_pct": 46.73,
+    "vlm_avg_latency_s": 0.932,
+    "mlp_batch_inference_ms_per_meme": 3.81,
     "ablation_validation": {
       "Solo Visión (2048-d)": {
-        "val_accuracy": 0.3903966597077244,
-        "val_f1_macro": 0.3101948945742618,
-        "best_val_loss": 1.171467661857605
+        "val_accuracy": 0.4702702702702703,
+        "val_f1_macro": 0.3558017635960551,
+        "best_val_loss": 1.5840818881988525
       },
       "Solo Texto (768-d)": {
-        "val_accuracy": 0.3977035490605428,
-        "val_f1_macro": 0.321335392937731,
-        "best_val_loss": 1.202520728111267
+        "val_accuracy": 0.39675675675675676,
+        "val_f1_macro": 0.3192338242546762,
+        "best_val_loss": 1.4383248090744019
       },
       "Multimodal (2816-d)": {
-        "val_accuracy": 0.4290187891440501,
-        "val_f1_macro": 0.3269236125283189,
-        "best_val_loss": 1.1711610555648804
+        "val_accuracy": 0.4454054054054054,
+        "val_f1_macro": 0.30444632546482175,
+        "best_val_loss": 1.6737552881240845
       }
     }
   }
